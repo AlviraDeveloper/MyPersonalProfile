@@ -1,0 +1,51 @@
+<!DOCTYPE html> <html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi portafolio profesional Alvira</title>
+    <meta property="og:title" content="Alejandro Jose - Portafolio Serious Game">
+    <meta property="og:description" content="¿Te atreves a jugar con mi currículum? Descubre mis habilidades de ciberseguridad.">
+    <meta property="og:image" content="tu-logo-fenix.png">
+    
+    <style>
+        /* Un poquito de magia para las puertas */
+        #puerta-izquierda, #puerta-derecha {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: #333; /* Color metalizado de raza */
+            transition: 2s; /* Para que se abran despacito */
+            z-index: 10;
+        }
+        #puerta-izquierda { left: 0; border-right: 2px solid gold; }
+        #puerta-derecha { right: 0; border-left: 2px solid gold; }
+
+        /* Cuando el juego empieza, las puertas se retiran */
+        .abrir-izquierda { transform: translateX(-100%); }
+        .abrir-derecha { transform: translateX(100%); }
+
+        #EmpezarJuego {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 20;
+            padding: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button id="EmpezarJuego" onclick="abrirPuertas()">START PLAY</button>
+    <div id="puerta-izquierda"></div>
+    <div id="puerta-derecha"></div>
+
+    <script>
+        function abrirPuertas() {
+            document.getElementById('puerta-izquierda').classList.add('abrir-izquierda');
+            document.getElementById('puerta-derecha').classList.add('abrir-derecha');
+            document.getElementById('EmpezarJuego').style.display = 'none';
+            console.log("¡Bienvenido al juego de Ales de mi corazón!");
+        }
+    </script>
+</body>
+</html>
